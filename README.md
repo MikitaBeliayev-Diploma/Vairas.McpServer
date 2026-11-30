@@ -11,7 +11,7 @@ public Gateway catalogue and rejects browser origins. It owns no database.
 |---|---|
 | `Vairas.McpServer` | HTTP host: `McpApplication` composition root, `Configuration/Configure*`, tool handlers, owner clients |
 | `Vairas.McpServer.Business` | Tool catalogue, rules and delegation contracts |
-| `Vairas.McpServer.Tests` | NUnit protocol, delegation and confirmed-transport tests |
+| `Vairas.McpServer.Tests` | xUnit protocol, delegation and confirmed-transport tests |
 
 `security/` holds the canonical copies of the shared delegation/action policy files that `scripts/sync-policy.py`
 distributes to the other services.
@@ -45,7 +45,7 @@ dotnet test Vairas.McpServer.slnx
 ./scripts/verify.ps1 -SkipIntegration           # tests with the coverage gate
 ```
 
-API exports: `api/`. Extended notes, validation reports and evidence: `../../Documentation/Backend/Vairas.McpServer/`.
+API exports: `api/`. Extended notes, validation reports and evidence: `../../Documentation/Microservices architecture/IMPLEMENTED-ARCHITECTURE.md`.
 
 ## Tests and coverage
 

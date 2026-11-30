@@ -69,4 +69,20 @@ public sealed class DomainTests
         node["reason"] = "Move"; node["expectedVersion"] = "one";
         Errors.ThrowsBusiness(() => ToolCatalog.Normalize("preview_lesson_rescheduling", Wire.Element(node), school));
     }
+    [Fact]
+    public void Lesson_previews_accept_a_practical_or_a_theory_shape_but_never_a_mix()
+    {
+        var school = Guid.NewGuid(); var id = Guid.NewGuid().ToString("D");
+        var theory = new Dictionary<string, object> { ["branchId"] = id, ["groupId"] = id, ["teacherId"] = id, ["category"] = "B", ["startsAt"] = "2030-01-07T08:00:00Z", ["endsAt"] = "2030-01-07T08:45:00Z" };
+        Assert.Equal(id, ToolCatalog.Normalize("preview_lesson_booking", Wire.Element(theory), school).GetProperty("groupId").GetString());
+        // A group lesson has no single learner and no vehicle.
+        Errors.ThrowsBusiness(() => ToolCatalog.Normalize("preview_lesson_booking", Wire.Element(new Dictionary<string, object>(theory) { ["vehicleId"] = id }), school));
+        // A practical lesson needs the learner, the enrollment and the vehicle together.
+        var partial = new Dictionary<string, object>(theory) { ["enrollmentId"] = id }; partial.Remove("groupId");
+        Errors.ThrowsBusiness(() => ToolCatalog.Normalize("preview_lesson_booking", Wire.Element(partial), school));
+        var move = new Dictionary<string, object> { ["lessonId"] = id, ["expectedVersion"] = 1, ["startsAt"] = "2030-01-07T10:00:00Z", ["endsAt"] = "2030-01-07T10:45:00Z", ["reason"] = "Agreed" };
+        Errors.ThrowsBusiness(() => ToolCatalog.Normalize("preview_lesson_rescheduling", Wire.Element(move), school));
+        Assert.Equal(id, ToolCatalog.Normalize("preview_lesson_rescheduling", Wire.Element(new Dictionary<string, object>(move) { ["groupId"] = id }), school).GetProperty("groupId").GetString());
+        Errors.ThrowsBusiness(() => ToolCatalog.Normalize("preview_lesson_rescheduling", Wire.Element(new Dictionary<string, object>(move) { ["groupId"] = id, ["enrollmentId"] = id }), school));
+    }
 }

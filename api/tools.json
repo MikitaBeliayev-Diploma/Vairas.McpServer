@@ -500,16 +500,13 @@
     {
       "name": "preview_lesson_booking",
       "title": null,
-      "description": "Prepare an exact advisory booking preview. Only users with the owner\u0027s booking permission can use it.",
+      "description": "Prepare an exact advisory booking preview. A practical lesson needs enrollmentId, studentId and vehicleId; a theory lesson needs groupId instead. Only users with the owner\u0027s booking permission can use it.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "required": [
           "branchId",
-          "enrollmentId",
-          "studentId",
           "teacherId",
-          "vehicleId",
           "category",
           "startsAt",
           "endsAt"
@@ -525,6 +522,9 @@
             "type": "string"
           },
           "studentId": {
+            "type": "string"
+          },
+          "groupId": {
             "type": "string"
           },
           "teacherId": {
@@ -581,13 +581,12 @@
     {
       "name": "preview_lesson_rescheduling",
       "title": null,
-      "description": "Prepare an exact advisory move preview. No lesson is moved.",
+      "description": "Prepare an exact advisory move preview of a practical lesson (enrollmentId) or a theory lesson (groupId). No lesson is moved.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "required": [
           "lessonId",
-          "enrollmentId",
           "expectedVersion",
           "startsAt",
           "endsAt",
@@ -601,6 +600,9 @@
             "type": "string"
           },
           "enrollmentId": {
+            "type": "string"
+          },
+          "groupId": {
             "type": "string"
           },
           "expectedVersion": {

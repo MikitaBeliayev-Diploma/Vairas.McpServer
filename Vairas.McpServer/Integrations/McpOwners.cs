@@ -62,7 +62,9 @@ public sealed class McpOwners(OwnerTransport transport, DependencyOptions option
         JsonElement result;
         if (name == "preview_lesson_booking")
         {
-            var body = new { schoolId = school, branchId = args.GetProperty("branchId").GetGuid(), enrollmentId = args.GetProperty("enrollmentId").GetGuid(), studentId = args.GetProperty("studentId").GetGuid(), teacherId = args.GetProperty("teacherId").GetGuid(), vehicleId = args.GetProperty("vehicleId").GetGuid(), category = args.GetProperty("category").GetString(), startsAt = args.GetProperty("startsAt").GetDateTimeOffset().ToUniversalTime(), endsAt = args.GetProperty("endsAt").GetDateTimeOffset().ToUniversalTime() };
+            Guid? Optional(string key) => args.TryGetProperty(key, out var value) ? value.GetGuid() : null;
+            // The same owner route previews a practical lesson (learner and vehicle) and a theory lesson (group).
+            var body = new { schoolId = school, branchId = args.GetProperty("branchId").GetGuid(), enrollmentId = Optional("enrollmentId"), studentId = Optional("studentId"), groupId = Optional("groupId"), teacherId = args.GetProperty("teacherId").GetGuid(), vehicleId = Optional("vehicleId"), category = args.GetProperty("category").GetString(), startsAt = args.GetProperty("startsAt").GetDateTimeOffset().ToUniversalTime(), endsAt = args.GetProperty("endsAt").GetDateTimeOffset().ToUniversalTime() };
             result = await transport.SendAsync(options.BusinessApiBaseUrl, "api/v1/practical-lessons/booking-previews", HttpMethod.Post, body, actor.UserBearer, ct);
         }
         else if (name == "preview_lesson_rescheduling")
@@ -70,7 +72,9 @@ public sealed class McpOwners(OwnerTransport transport, DependencyOptions option
             var lesson = args.GetProperty("lessonId").GetGuid();
             var body = new { expectedVersion = args.GetProperty("expectedVersion").GetInt32(), startsAt = args.GetProperty("startsAt").GetDateTimeOffset().ToUniversalTime(), endsAt = args.GetProperty("endsAt").GetDateTimeOffset().ToUniversalTime(), reason = args.GetProperty("reason").GetString() };
             result = await transport.SendAsync(options.BusinessApiBaseUrl, $"api/v1/practical-lessons/{lesson:D}/rescheduling-previews?schoolId={school:D}", HttpMethod.Post, body, actor.UserBearer, ct);
-            if (result.GetProperty("arguments").GetProperty("enrollmentId").GetGuid() != args.GetProperty("enrollmentId").GetGuid()) throw McpErrors.Missing();
+            // The lesson must be the one the caller named: same learner for a practical lesson, same group for a theory lesson.
+            var subject = args.TryGetProperty("groupId", out _) ? "groupId" : "enrollmentId";
+            if (!result.GetProperty("arguments").TryGetProperty(subject, out var owned) || owned.ValueKind != JsonValueKind.String || owned.GetGuid() != args.GetProperty(subject).GetGuid()) throw McpErrors.Missing();
         }
         else throw McpErrors.Invalid("TOOL_NOT_ALLOWED");
         if (result.GetProperty("arguments").GetProperty("schoolId").GetGuid() != school) throw McpErrors.Dependency("OWNER_PREVIEW_INVALID");

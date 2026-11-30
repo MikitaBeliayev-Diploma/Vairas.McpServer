@@ -49,7 +49,7 @@ API exports: `api/`. Extended notes, validation reports and evidence: `../../Doc
 
 ## Tests and coverage
 
-Requirements: .NET SDK 10 and Docker (PostgreSQL integration tests start a throw-away container via Testcontainers).
+Requirements: .NET SDK 10. The server owns no database, so the tests need no container.
 
 ```powershell
 dotnet test Vairas.McpServer.slnx                  # unit + integration tests

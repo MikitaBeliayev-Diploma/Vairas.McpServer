@@ -52,7 +52,7 @@ public sealed class PolicyTests
     [Fact]
     public async Task Preview_POST_checks_the_owner_body_and_preserves_it_for_model_binding()
     {
-        var http = Context("scheduling", "mcp.preview_lesson_booking", "/api/v1/practical-lessons/booking-previews", "POST");
+        var http = Context("scheduling", "mcp.preview_lesson_booking", "/api/v1/lessons/booking-previews", "POST");
         http.Request.Body = new MemoryStream(Encoding.UTF8.GetBytes("{\"schoolId\":\"" + school + "\"}"));
         Assert.True(await ReadPreviewDelegation.AllowedAsync(http, "scheduling", true)); Assert.Equal(0, http.Request.Body.Position);
         http.Request.Body = new MemoryStream(Encoding.UTF8.GetBytes("{\"schoolId\":\"" + Guid.NewGuid() + "\"}"));

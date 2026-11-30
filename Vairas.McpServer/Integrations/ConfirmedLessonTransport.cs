@@ -31,7 +31,7 @@ public sealed class ConfirmedLessonTransport(IHttpClientFactory clients, Depende
             var access = await transport.SendAsync(options.SchoolBaseUrl, "internal/v1/assistant/access", HttpMethod.Post, new { schoolId = b.SchoolId, actorUserId = b.UserId }, null, ct);
             if (!access.GetProperty("allowed").GetBoolean() || access.GetProperty("schoolId").GetGuid() != b.SchoolId || access.GetProperty("actorUserId").GetGuid() != b.UserId || access.GetProperty("validUntil").GetDateTimeOffset() <= clock.GetUtcNow()) throw McpErrors.Missing();
             token = await TokenAsync(new() { ["grant_type"] = "urn:ietf:params:oauth:grant-type:token-exchange", ["subject_token"] = bearer, ["subject_token_type"] = "urn:ietf:params:oauth:token-type:access_token", ["resource"] = options.Resources["scheduling"], ["scope"] = LessonActions.Scope(b.Kind), ["school_id"] = b.SchoolId.ToString("D") }, ct);
-            origin = options.BusinessApiBaseUrl; path = b.Kind == "Booking" ? "api/v1/practical-lessons/confirmed-bookings" : "api/v1/practical-lessons/confirmed-reschedulings";
+            origin = options.BusinessApiBaseUrl; path = b.Kind == "Booking" ? "api/v1/lessons/confirmed-bookings" : "api/v1/lessons/confirmed-reschedulings";
         }
         using var request = new HttpRequestMessage(HttpMethod.Post, new Uri(new Uri(origin), path)) { Content = JsonContent.Create(action, options: LessonActions.Json) };
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token); request.Headers.Add("Idempotency-Key", b.OperationId.ToString("D"));

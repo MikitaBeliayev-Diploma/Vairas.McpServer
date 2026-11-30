@@ -14,7 +14,7 @@ public sealed class ConfirmedActionPolicyTests
     {
         var args=JsonSerializer.SerializeToElement(new {schoolId=Guid.NewGuid(),reason="Точный перенос"});var source=JsonSerializer.SerializeToElement(new {revision=1});
         var b=new LessonActionBinding(args.GetProperty("schoolId").GetGuid(),Guid.NewGuid(),Guid.NewGuid(),Guid.NewGuid(),Guid.NewGuid(),Guid.NewGuid(),Guid.NewGuid(),kind,new('a',64),LessonActions.Digest(kind,args,source));
-        var http=new DefaultHttpContext();http.Request.Method="POST";http.Request.Path=kind=="Booking"?"/api/v1/practical-lessons/confirmed-bookings":"/api/v1/practical-lessons/confirmed-reschedulings";
+        var http=new DefaultHttpContext();http.Request.Method="POST";http.Request.Path=kind=="Booking"?"/api/v1/lessons/confirmed-bookings":"/api/v1/lessons/confirmed-reschedulings";
         http.User=new(new ClaimsIdentity(new[] {new Claim("sub",b.IdentityId.ToString()),new("sid",b.SessionId.ToString()),new("school_id",b.SchoolId.ToString()),new("scope",LessonActions.Scope(kind)),new("vairas_delegation",LessonActions.Profile),new("aud","vairas-scheduling"),new("act","{\"sub\":\"mcp-server\",\"act\":{\"sub\":\"chat-backend\"}}"),new("exp",DateTimeOffset.UtcNow.AddSeconds(30).ToUnixTimeSeconds().ToString()),new(LessonActions.Claim,JsonSerializer.Serialize(b,LessonActions.Json))},"fixture"));
         var action=new LessonAction(b,args,source);http.Request.Body=new MemoryStream(JsonSerializer.SerializeToUtf8Bytes(action,LessonActions.Json));http.Request.Headers["Idempotency-Key"]=b.OperationId.ToString();return(http,action);
     }

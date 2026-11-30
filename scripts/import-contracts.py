@@ -11,8 +11,8 @@ definitions = [
     ('get_my_lessons', 'Scheduling', 'scheduling', '/api/v1/users/me/lessons', 'get', 'lessons'),
     ('get_student_training_progress', 'LearningTracking', 'learning-tracking', '/api/v1/student-trainings/{enrollmentId}/progress', 'get', None),
     ('find_available_lessons', 'Scheduling', 'scheduling', '/api/v1/schools/{schoolId}/availability', 'get', None),
-    ('preview_lesson_booking', 'Scheduling', 'scheduling', '/api/v1/practical-lessons/booking-previews', 'post', None),
-    ('preview_lesson_rescheduling', 'Scheduling', 'scheduling', '/api/v1/practical-lessons/{lessonId}/rescheduling-previews', 'post', None),
+    ('preview_lesson_booking', 'Scheduling', 'scheduling', '/api/v1/lessons/booking-previews', 'post', None),
+    ('preview_lesson_rescheduling', 'Scheduling', 'scheduling', '/api/v1/lessons/{lessonId}/rescheduling-previews', 'post', None),
 ]
 for name, service, stem, path, method, wrapper in definitions:
     file = root.parent / f'Vairas.{service}/api/{stem}.openapi.json'

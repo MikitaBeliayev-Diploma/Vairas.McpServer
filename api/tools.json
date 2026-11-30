@@ -112,7 +112,7 @@
     {
       "name": "get_my_lessons",
       "title": null,
-      "description": "Read my own lessons in a UTC window of at most 31 days.",
+      "description": "Read lessons in a UTC window of at most 31 days: my own by default, or every lesson of the selected school with scope \u0022school\u0022 (administrators only).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -125,6 +125,9 @@
             "type": "string"
           },
           "to": {
+            "type": "string"
+          },
+          "scope": {
             "type": "string"
           }
         }

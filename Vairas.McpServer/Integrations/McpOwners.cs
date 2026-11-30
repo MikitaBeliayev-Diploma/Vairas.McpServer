@@ -38,7 +38,9 @@ public sealed class McpOwners(OwnerTransport transport, DependencyOptions option
         }
         if (name == "get_my_lessons")
         {
-            var result = await transport.SendAsync(options.BusinessApiBaseUrl, $"api/v1/users/me/lessons?schoolId={school:D}&from={Query("from")}&to={Query("to")}", HttpMethod.Get, null, actor.UserBearer, ct);
+            // The owner decides: Scheduling answers the school scope to administrators only.
+            var scope = args.TryGetProperty("scope", out var requested) && requested.GetString() == "school" ? "&scope=school" : "";
+            var result = await transport.SendAsync(options.BusinessApiBaseUrl, $"api/v1/users/me/lessons?schoolId={school:D}&from={Query("from")}&to={Query("to")}{scope}", HttpMethod.Get, null, actor.UserBearer, ct);
             return Wire.Element(new { lessons = result.EnumerateArray().Where(e => e.GetProperty("schoolId").GetGuid() == school).Take(50).ToArray() });
         }
         if (name == "get_student_training_progress")

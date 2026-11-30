@@ -13,7 +13,7 @@ public static class ToolCatalog
     });
     public static readonly IReadOnlyList<ToolDefinition> All = [
         new("get_my_enrollments", "Read my enrollments in the selected school.", Schema([]), false),
-        new("get_my_lessons", "Read my own lessons in a UTC window of at most 31 days.", Schema(["from","to"], ("from","string"),("to","string")), false),
+        new("get_my_lessons", "Read lessons in a UTC window of at most 31 days: my own by default, or every lesson of the selected school with scope \"school\" (administrators only).", Schema(["from","to"], ("from","string"),("to","string"),("scope","string")), false),
         new("get_student_training_progress", "Read owner-authorized training progress. Unknown values remain unknown.", Schema(["enrollmentId"],("enrollmentId","string")), false),
         new("find_available_lessons", "Read provisional slots. Never holds a reservation.", Schema(["branchId","teacherId","category","from","to","durationMinutes"],("schoolId","string"),("branchId","string"),("teacherId","string"),("category","string"),("from","string"),("to","string"),("durationMinutes","integer"),("enrollmentId","string"),("studentId","string"),("vehicleId","string")), false),
         new("preview_lesson_booking", "Prepare an exact advisory booking preview. Only users with the owner's booking permission can use it.", Schema(["branchId","enrollmentId","studentId","teacherId","vehicleId","category","startsAt","endsAt"],("schoolId","string"),("branchId","string"),("enrollmentId","string"),("studentId","string"),("teacherId","string"),("vehicleId","string"),("category","string"),("startsAt","string"),("endsAt","string")), true),
@@ -50,6 +50,7 @@ public static class ToolCatalog
             }
         }
         if (normalized["reason"] is JsonNode reason && (string.IsNullOrWhiteSpace(reason.GetValue<string>()) || reason.GetValue<string>().Length > 500)) throw McpErrors.Invalid("INVALID_TOOL_ARGUMENTS");
+        if (normalized["scope"] is JsonNode scope && scope.GetValue<string>() is not ("mine" or "school")) throw McpErrors.Invalid("INVALID_TOOL_ARGUMENTS");
         if (normalized["expectedVersion"] is JsonNode version && version.GetValue<int>() < 1) throw McpErrors.Invalid("INVALID_TOOL_ARGUMENTS");
         if (normalized["durationMinutes"] is JsonNode duration && duration.GetValue<int>() is < 1 or > 1440) throw McpErrors.Invalid("INVALID_TOOL_ARGUMENTS");
         if (normalized["category"] is JsonNode category && (string.IsNullOrWhiteSpace(category.GetValue<string>()) || category.GetValue<string>().Length > 8)) throw McpErrors.Invalid("INVALID_TOOL_ARGUMENTS");

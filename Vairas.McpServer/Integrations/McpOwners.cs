@@ -33,7 +33,9 @@ public sealed class McpOwners(OwnerTransport transport, DependencyOptions option
         string Query(string key) => Uri.EscapeDataString(args.GetProperty(key).ToString());
         if (name == "get_my_enrollments")
         {
-            var result = await transport.SendAsync(options.BusinessApiBaseUrl, "api/v1/users/me/enrollments", HttpMethod.Get, null, actor.UserBearer, ct);
+            // The owner decides who sees what: School answers the school scope by the caller's current relationships.
+            var staff = args.TryGetProperty("scope", out var wanted) && wanted.GetString() == "school" ? $"?scope=school&schoolId={school:D}" : "";
+            var result = await transport.SendAsync(options.BusinessApiBaseUrl, "api/v1/users/me/enrollments" + staff, HttpMethod.Get, null, actor.UserBearer, ct);
             return Wire.Element(new { enrollments = result.EnumerateArray().Where(e => e.GetProperty("schoolId").GetGuid() == school).Take(50).ToArray() });
         }
         if (name == "get_my_lessons")

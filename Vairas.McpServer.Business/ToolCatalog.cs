@@ -12,7 +12,7 @@ public static class ToolCatalog
         properties = fields.ToDictionary(p => p.Name, p => p.Type == "integer" ? (object)new { type = "integer" } : new { type = "string" })
     });
     public static readonly IReadOnlyList<ToolDefinition> All = [
-        new("get_my_enrollments", "Read my enrollments in the selected school.", Schema([]), false),
+        new("get_my_enrollments", "Read enrollments in the selected school: my own by default, or with scope \"school\" those I may see as staff (an administrator all, a teacher those of the assigned groups).", Schema([], ("scope","string")), false),
         new("get_my_lessons", "Read lessons in a UTC window of at most 31 days: my own by default, or every lesson of the selected school with scope \"school\" (administrators only).", Schema(["from","to"], ("from","string"),("to","string"),("scope","string")), false),
         new("get_student_training_progress", "Read owner-authorized training progress. Unknown values remain unknown.", Schema(["enrollmentId"],("enrollmentId","string")), false),
         new("find_available_lessons", "Read provisional slots. Never holds a reservation.", Schema(["branchId","teacherId","category","from","to","durationMinutes"],("schoolId","string"),("branchId","string"),("teacherId","string"),("category","string"),("from","string"),("to","string"),("durationMinutes","integer"),("enrollmentId","string"),("studentId","string"),("vehicleId","string")), false),

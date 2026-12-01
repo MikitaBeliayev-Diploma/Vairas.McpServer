@@ -47,7 +47,7 @@ public static class ConfigureMcpServer
                     {
                         var code = exception is BusinessException known ? known.Code : exception is OperationCanceledException ? "TOOL_TIMEOUT" : "TOOL_UNAVAILABLE";
                         http.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("Vairas.McpServer.Tools").LogWarning("Tool {Tool} failed: {Code}; correlation {CorrelationId}", ReadPreviewDelegation.Tools.Contains(request.Params?.Name, StringComparer.Ordinal) ? request.Params!.Name : "unknown", code, http.TraceIdentifier);
-                        return new CallToolResult { IsError = true, Content = [new TextContentBlock { Text = JsonSerializer.Serialize(new { code, correlationId = http.TraceIdentifier }) }] };
+                        return new CallToolResult { IsError = true, Content = [new TextContentBlock { Text = JsonSerializer.Serialize(new { code, correlationId = http.TraceIdentifier, ownerCode = exception.Data["ownerCode"] as string }, new JsonSerializerOptions { DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull }) }] };
                     }
                 });
         return services;

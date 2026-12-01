@@ -18,7 +18,7 @@ public sealed class OwnerTransport(IHttpClientFactory clients, IWorkloadTokens w
             if (body is not null) request.Content = JsonContent.Create(body, options: Wire.Json);
             using var response = await clients.CreateClient("owners").SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
             if (!response.IsSuccessStatusCode)
-                throw (int)response.StatusCode switch { 401 => new UnauthorizedException("SESSION_INVALID"), 403 when !concealForbidden => new ForbiddenException("PROFILE_INACTIVE"), 403 or 404 => McpErrors.Missing(), 409 => McpErrors.Conflict("OWNER_CONFLICT"), 400 or 422 => new UnprocessableEntityException("OWNER_INPUT_REJECTED"), _ => McpErrors.Dependency() };
+                throw await Refusal(response, ct) ?? (int)response.StatusCode switch { 401 => new UnauthorizedException("SESSION_INVALID"), 403 when !concealForbidden => new ForbiddenException("PROFILE_INACTIVE"), 403 or 404 => McpErrors.Missing(), 409 => McpErrors.Conflict("OWNER_CONFLICT"), 400 or 422 => new UnprocessableEntityException("OWNER_INPUT_REJECTED"), _ => McpErrors.Dependency() };
             await using var stream = await response.Content.ReadAsStreamAsync(ct); using var bytes = new MemoryStream(); var buffer = new byte[8192];
             for (var length = await stream.ReadAsync(buffer, ct); length != 0; length = await stream.ReadAsync(buffer, ct))
             { if (bytes.Length + length > 524288) throw McpErrors.Dependency("OWNER_RESPONSE_TOO_LARGE"); await bytes.WriteAsync(buffer.AsMemory(0, length), ct); }
@@ -28,6 +28,23 @@ public sealed class OwnerTransport(IHttpClientFactory clients, IWorkloadTokens w
         catch (OperationCanceledException) when (!ct.IsCancellationRequested) { throw McpErrors.Dependency("OWNER_TIMEOUT"); }
         catch (HttpRequestException) { throw McpErrors.Dependency("OWNER_UNAVAILABLE"); }
         catch (JsonException) { throw McpErrors.Dependency("OWNER_RESPONSE_INVALID"); }
+    }
+    /// <summary>
+    /// A business refusal (400, 409, 422) keeps the owner's stable machine code, so the assistant can tell the person why.
+    /// Owner codes never identify another school's data; the response text itself is not forwarded.
+    /// </summary>
+    private static async Task<BusinessException?> Refusal(HttpResponseMessage response, CancellationToken ct)
+    {
+        var status = (int)response.StatusCode; if (status is not (400 or 409 or 422)) return null;
+        BusinessException refusal = status == 409 ? McpErrors.Conflict("OWNER_CONFLICT") : new UnprocessableEntityException("OWNER_INPUT_REJECTED");
+        try
+        {
+            var text = await response.Content.ReadAsStringAsync(ct);
+            if (text.Length <= 4096 && JsonDocument.Parse(text).RootElement.TryGetProperty("code", out var code) && code.ValueKind == JsonValueKind.String &&
+                System.Text.RegularExpressions.Regex.IsMatch(code.GetString()!, "^[A-Z][A-Z_]{2,63}$")) refusal.Data["ownerCode"] = code.GetString();
+        }
+        catch (Exception e) when (e is JsonException or HttpRequestException or InvalidOperationException) { }
+        return refusal;
     }
     private static void ValidateObject(JsonElement element)
     {

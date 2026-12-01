@@ -203,6 +203,13 @@
                 "string"
               ],
               "format": "int64"
+            },
+            "reason": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Immutable reason recorded when the practical lesson was scheduled; null when none was given."
             }
           }
         }
@@ -309,6 +316,22 @@
       "state": {
         "type": "string",
         "default": "Assigned"
+      },
+      "programVersionId": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "format": "uuid"
+      },
+      "programVersion": {
+        "pattern": "^-?(?:0|[1-9]\\d*)$",
+        "type": [
+          "null",
+          "integer",
+          "string"
+        ],
+        "format": "int32"
       }
     }
   },

@@ -3,12 +3,12 @@
     {
       "tool": "get_my_enrollments",
       "path": "Vairas.SchoolManagement/api/school-management.openapi.json",
-      "sha256": "7af09f3694d786f0535a91fd50aeaa295b8f19e8cb493b4ed2288b06f9b4c39b"
+      "sha256": "00531153359a2498035db50531a6bb6d8238430df08a1e0d6024d6ebf2a1d90a"
     },
     {
       "tool": "get_my_lessons",
       "path": "Vairas.Scheduling/api/scheduling.openapi.json",
-      "sha256": "0a5e63652ca3c0a1b6bb9a06bf63e35b8116faddb921f6a330a269204c33b54f"
+      "sha256": "5490f8ec424227351d4b809d7ee5cf52912cc20fceaa61598ad64738c6d1500d"
     },
     {
       "tool": "get_student_training_progress",
@@ -18,17 +18,17 @@
     {
       "tool": "find_available_lessons",
       "path": "Vairas.Scheduling/api/scheduling.openapi.json",
-      "sha256": "0a5e63652ca3c0a1b6bb9a06bf63e35b8116faddb921f6a330a269204c33b54f"
+      "sha256": "5490f8ec424227351d4b809d7ee5cf52912cc20fceaa61598ad64738c6d1500d"
     },
     {
       "tool": "preview_lesson_booking",
       "path": "Vairas.Scheduling/api/scheduling.openapi.json",
-      "sha256": "0a5e63652ca3c0a1b6bb9a06bf63e35b8116faddb921f6a330a269204c33b54f"
+      "sha256": "5490f8ec424227351d4b809d7ee5cf52912cc20fceaa61598ad64738c6d1500d"
     },
     {
       "tool": "preview_lesson_rescheduling",
       "path": "Vairas.Scheduling/api/scheduling.openapi.json",
-      "sha256": "0a5e63652ca3c0a1b6bb9a06bf63e35b8116faddb921f6a330a269204c33b54f"
+      "sha256": "5490f8ec424227351d4b809d7ee5cf52912cc20fceaa61598ad64738c6d1500d"
     }
   ],
   "outputContractSha256": "d0a4591e68305c49fe75b6a61e2c00b615119a9dbe9c5b4696001be0a43b715a"

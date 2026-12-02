@@ -3,7 +3,7 @@
     {
       "tool": "get_my_enrollments",
       "path": "Vairas.SchoolManagement/api/school-management.openapi.json",
-      "sha256": "b05d8dce6feeb141321484deb331ab3a68895488c83028f209c646bc99f587f9"
+      "sha256": "748891de4779d1d05c6dc80d7fc7bb341f2c3a4caf04d9ca28038e8e9b1b6344"
     },
     {
       "tool": "get_my_lessons",
@@ -13,7 +13,7 @@
     {
       "tool": "get_student_training_progress",
       "path": "Vairas.LearningTracking/api/learning-tracking.openapi.json",
-      "sha256": "b9a733e44bed05d48e4cb01094e4a4e5752fcfb4f77d8a51ad62ba3802471133"
+      "sha256": "a8bb4cb992015719e8fe95c0c7f158eaf4185a2846cfa8aa4d5a2d2d6ef2a86e"
     },
     {
       "tool": "find_available_lessons",

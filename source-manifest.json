@@ -13,7 +13,7 @@
     {
       "tool": "get_student_training_progress",
       "path": "Vairas.LearningTracking/api/learning-tracking.openapi.json",
-      "sha256": "4c4e9c1481898aa72192ff2a20df30a4d27bbca36a2ade5debbb261d75d37881"
+      "sha256": "730a53d6d5aef219c95a8b9abeec43225ba69566b09f94059f7a2eb97b8e6ed7"
     },
     {
       "tool": "find_available_lessons",

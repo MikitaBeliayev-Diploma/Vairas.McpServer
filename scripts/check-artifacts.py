@@ -16,7 +16,7 @@ for tool in catalog['tools']:
     assert tool['inputSchema']['additionalProperties'] is False
     assert isinstance(tool['outputSchema'], dict)
 routes = json.loads((root.parent/'Vairas.Gateway/Vairas.Gateway/routes.json').read_text(encoding='utf-8-sig'))['PublicRoutes']
-assert len(routes) == 183 and not any('/mcp' in r['Path'] or r['Path'].startswith('/internal') for r in routes)
+assert len(routes) == 184 and not any('/mcp' in r['Path'] or r['Path'].startswith('/internal') for r in routes)
 for file in [root/'README.md',root/'VALIDATION.md',*root.glob('documentation-update/*.md')]:
     for target in re.findall(r'\[[^\]]*\]\(<?([^\)]+?)>?\)', file.read_text(encoding='utf-8-sig')):
         if '://' in target or target.startswith('#'): continue

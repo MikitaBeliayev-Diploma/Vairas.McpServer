@@ -26,14 +26,14 @@ public static class ConfigureAuthentication
             services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme).Configure<McpOptions>((o, settings) =>
             {
                 o.Authority = settings.Authority; o.RequireHttpsMetadata = true; o.MapInboundClaims = false; o.IncludeErrorDetails = false;
-                o.TokenValidationParameters = new() { ValidateIssuer = true, ValidIssuer = settings.Authority, ValidateAudience = true, ValidAudience = settings.Resource, RequireSignedTokens = true, ValidateIssuerSigningKey = true, ValidAlgorithms = [SecurityAlgorithms.RsaSha256], RequireExpirationTime = true, ValidateLifetime = true, ClockSkew = TimeSpan.Zero };
+                o.TokenValidationParameters = new() { ValidateIssuer = true, ValidIssuer = settings.Authority, ValidateAudience = true, ValidAudience = settings.Resource, RequireSignedTokens = true, ValidateIssuerSigningKey = true, ValidAlgorithms = [SecurityAlgorithms.RsaSha256], RequireExpirationTime = true, ValidateLifetime = true, ClockSkew = TimeSpan.Zero, LifetimeValidator = (start, end, _, _) => TokenLifetime.Valid(start, end, DateTime.UtcNow) };
                 o.Events = new() { OnTokenValidated = c => { try { if (Vairas.ConfirmedActions.LessonActions.IsExecution(c.Principal!)) _ = Vairas.ConfirmedActions.LessonActions.Parse(c.Principal!, 1); else _ = ReadPreviewDelegation.Parse(c.Principal!, 1); if (c.Principal!.FindAll("aud").Count() != 1) c.Fail("Invalid audience binding."); } catch (Exception e) when (e is InvalidOperationException or JsonException or KeyNotFoundException or FormatException) { c.Fail("Invalid delegation."); } return Task.CompletedTask; } };
             });
             services.AddAuthentication().AddJwtBearer("Recovery", _ => { });
             services.AddOptions<JwtBearerOptions>("Recovery").Configure<McpOptions>((o, settings) =>
             {
                 o.Authority = settings.Authority; o.MapInboundClaims = false; o.IncludeErrorDetails = false;
-                o.TokenValidationParameters = new() { ValidateIssuer = true, ValidIssuer = settings.Authority, ValidateAudience = true, ValidAudience = "vairas-mcp-internal", RequireSignedTokens = true, ValidateIssuerSigningKey = true, ValidAlgorithms = [SecurityAlgorithms.RsaSha256], RequireExpirationTime = true, ValidateLifetime = true, ClockSkew = TimeSpan.Zero };
+                o.TokenValidationParameters = new() { ValidateIssuer = true, ValidIssuer = settings.Authority, ValidateAudience = true, ValidAudience = "vairas-mcp-internal", RequireSignedTokens = true, ValidateIssuerSigningKey = true, ValidAlgorithms = [SecurityAlgorithms.RsaSha256], RequireExpirationTime = true, ValidateLifetime = true, ClockSkew = TimeSpan.Zero, LifetimeValidator = (start, end, _, _) => TokenLifetime.Valid(start, end, DateTime.UtcNow) };
                 o.Events = new() { OnTokenValidated = c => { if (c.Principal?.FindFirstValue("sub") != "chat-backend" || !c.Principal.HasClaim("scope", Vairas.ConfirmedActions.LessonActions.RecoveryScope) || c.Principal.FindAll("aud").Count() != 1 || ReadPreviewDelegation.Marked(c.Principal)) c.Fail("Invalid recovery caller."); return Task.CompletedTask; } };
             });
         return services;

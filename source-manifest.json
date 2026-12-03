@@ -3,7 +3,7 @@
     {
       "tool": "get_my_enrollments",
       "path": "Vairas.SchoolManagement/api/school-management.openapi.json",
-      "sha256": "0a407e177ae400ecdd3ad6f011b31e0dcb950f1e9e35eca97833476d06e9dc71"
+      "sha256": "2575d91420c360350fe1d4a43a3c4f633178496cc090d321f288c7d259180ab8"
     },
     {
       "tool": "get_my_lessons",

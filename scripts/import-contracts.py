@@ -16,7 +16,8 @@ definitions = [
 ]
 for name, service, stem, path, method, wrapper in definitions:
     file = root.parent / f'Vairas.{service}/api/{stem}.openapi.json'
-    raw = file.read_bytes(); document = json.loads(raw.decode('utf-8-sig'))
+    # Hash LF-normalized bytes so Windows (autocrlf) and Linux CI checkouts produce the same manifest.
+    raw = file.read_bytes().replace(b'\r\n', b'\n'); document = json.loads(raw.decode('utf-8-sig'))
     def inline(node):
         if isinstance(node, list): return [inline(v) for v in node]
         if not isinstance(node, dict): return node
@@ -33,7 +34,7 @@ payload = (json.dumps(schemas, ensure_ascii=False, indent=2)+'\n').encode('utf-8
 targets = [root / 'Vairas.McpServer.Business/Contracts/tool-outputs.json', root.parent / 'Vairas.ChatBackend/Vairas.ChatBackend/Contracts/tool-outputs.json']
 for target in targets:
     if '--write' in sys.argv: target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(payload)
-    assert target.read_bytes() == payload, f'Owner contract drift: {target}'
+    assert target.read_bytes().replace(b'\r\n', b'\n') == payload, f'Owner contract drift: {target}'
 manifest = {'sources': sources, 'outputContractSha256': hashlib.sha256(payload).hexdigest()}
 if '--write' in sys.argv: (root/'source-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
 else: assert json.loads((root/'source-manifest.json').read_text(encoding='utf-8-sig')) == manifest, 'Owner API source hash drift'

@@ -15,7 +15,9 @@ try {
     CheckExit 'MCP unit tests failed.'
     $file=Get-ChildItem (Join-Path $run 'mcp-unit') -Recurse -Filter coverage.cobertura.xml | Select-Object -First 1
     if(-not $file){throw 'Fresh unit coverage missing.'}; [xml]$report=Get-Content -Raw $file.FullName; $rates=@{}
-    foreach($name in @('Vairas.McpServer.Business','Vairas.McpServer')){
+    # Unit-only gate applies to business logic (as in the other services); the host assembly (controllers, middleware)
+    # is exercised by the Http category below and is reported in the consolidated coverage (local/coverage.py).
+    foreach($name in @('Vairas.McpServer.Business')){
         $package=$report.coverage.packages.package | Where-Object {$_.name -eq $name}
         if(-not $package){throw "Coverage package missing: $name"};$rate=[Math]::Round(100*[double]$package.'line-rate',2)
         if($rate -lt 70){throw "Unit coverage below 70%: ${name}: $rate"};$rates[$name]=$rate

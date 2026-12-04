@@ -29,10 +29,10 @@ public sealed class ProtocolTests
         var result = await client.CallToolAsync("get_my_enrollments"); Assert.True(result.IsError); Assert.Null(result.StructuredContent); Assert.Contains("TOOL_TIMEOUT", result.Content.OfType<TextContentBlock>().Single().Text);
     }
     [Fact]
-    public async Task Actual_SDK_discovers_exactly_six_stateless_read_preview_tools_and_structured_results()
+    public async Task Actual_SDK_discovers_exactly_seven_stateless_read_preview_tools_and_structured_results()
     {
         await using var factory = new McpFactory(); using var http = factory.Http(); await using var client = await factory.Sdk(http);
-        var tools = await client.ListToolsAsync(); Assert.Equal(6, tools.Count);
+        var tools = await client.ListToolsAsync(); Assert.Equal(7, tools.Count);
         Assert.Equal(ToolCatalog.All.Select(t => t.Name).Order(), tools.Select(t => t.Name).Order());
         Assert.All(tools, t => { Assert.True(t.ProtocolTool.Annotations!.ReadOnlyHint); Assert.False(t.ProtocolTool.Annotations.DestructiveHint); Assert.NotNull(t.ProtocolTool.OutputSchema); });
         var result = await client.CallToolAsync("get_my_enrollments"); Assert.False(result.IsError == true); Assert.NotNull(result.StructuredContent); Assert.Equal(0, result.StructuredContent!.Value.GetProperty("enrollments").GetArrayLength()); Assert.Equal(2, factory.Owners.Admissions);

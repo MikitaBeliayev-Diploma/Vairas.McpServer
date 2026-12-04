@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 for script in ['sync-policy.py', 'import-contracts.py']:
     subprocess.run([sys.executable, str(root/'scripts'/script)], check=True)
 catalog = json.loads((root/'api/tools.json').read_text(encoding='utf-8-sig'))
-names = ['get_my_enrollments','get_my_lessons','get_student_training_progress','find_available_lessons','preview_lesson_booking','preview_lesson_rescheduling']
+names = ['get_my_enrollments','get_my_lessons','get_student_training_progress','find_available_lessons','get_school_resources','preview_lesson_booking','preview_lesson_rescheduling']
 assert sorted(t['name'] for t in catalog['tools']) == sorted(names)
 assert catalog['executionProfile'] == 'PreviewOnlyV1'
 for tool in catalog['tools']:

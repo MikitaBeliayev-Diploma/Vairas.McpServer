@@ -1,7 +1,7 @@
 # Validating the MCP server
 
-How the MCP server is checked before it is considered correct, and where each check lives. The server exposes six tools
-to the assistant (four reads and two previews, [`api/tools.json`](api/tools.json)) and two human-confirmed lesson actions
+How the MCP server is checked before it is considered correct, and where each check lives. The server exposes seven tools
+to the assistant (five reads and two previews, [`api/tools.json`](api/tools.json)) and two human-confirmed lesson actions
 ([`api/confirmed-lesson-tools.json`](api/confirmed-lesson-tools.json)); it forwards every call to the owning service
 with a delegated token and holds no business data of its own.
 

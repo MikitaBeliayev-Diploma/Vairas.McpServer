@@ -40,6 +40,7 @@ public sealed class FakeOwners : IMcpOwners
             "get_my_enrollments" => Wire.Element(new { enrollments = Array.Empty<object>() }),
             "get_my_lessons" => Wire.Element(new { lessons = Array.Empty<object>() }),
             "find_available_lessons" => Wire.Element(new { schoolId = school, slots = Array.Empty<object>() }),
+            "get_school_resources" => Wire.Element(new { branches = Array.Empty<object>(), groups = Array.Empty<object>(), people = (object[]?)null, vehicles = (object[]?)null, unavailable = new[] { "people", "vehicles" } }),
             _ => Wire.Element(new { enrollmentId = arguments.GetProperty("enrollmentId").GetGuid(), theoryMinutes = 0, practicalMinutes = 0, percent = (double?)null, outstandingRequirements = new[] { "Unknown programme" }, pendingRecordCount = 0, disputedRecordCount = 0, theoryDeficitMinutes = (int?)null, practicalDeficitMinutes = (int?)null, dependencyRevision = 0, sourcesVerified = false, state = "AwaitingProgramme" })
         };
     }

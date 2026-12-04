@@ -3,7 +3,7 @@ import sys
 
 # The canonical policy sources live in ../security. Each contract is one type per file, so a policy is a set of files.
 root = Path(__file__).resolve().parents[1]
-services = ['Authentication', 'Gateway', 'UserManagement', 'SchoolManagement', 'Scheduling', 'LearningTracking', 'McpServer']
+services = ['Authentication', 'Gateway', 'UserManagement', 'SchoolManagement', 'Scheduling', 'LearningTracking', 'VehicleManagement', 'McpServer']
 READ_PREVIEW = ['DelegatedContext.cs', 'ReadPreviewDelegation.cs']
 CONFIRMED = ['LessonAction.cs', 'LessonActionBinding.cs', 'LessonActionReceipt.cs', 'LessonActions.cs', 'LessonAuthorization.cs', 'LessonAuthorizationQuery.cs']
 

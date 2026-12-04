@@ -12,7 +12,7 @@ public sealed class BusinessTests
         var id = Guid.NewGuid(); var starts = DateTimeOffset.UtcNow.AddDays(1);
         return name switch
         {
-            "get_my_enrollments" => Wire.Element(new { }),
+            "get_my_enrollments" or "get_school_resources" => Wire.Element(new { }),
             "get_my_lessons" => Wire.Element(new { from = starts, to = starts.AddDays(1) }),
             "get_student_training_progress" => Wire.Element(new { enrollmentId = id }),
             "find_available_lessons" => Wire.Element(new { branchId = id, teacherId = id, category = "B", from = starts, to = starts.AddHours(1), durationMinutes = 45 }),

@@ -49,6 +49,21 @@ public sealed class PolicyTests
         }
         Assert.False(await ReadPreviewDelegation.AllowedAsync(http, "scheduling", true));
     }
+    [Theory]
+    [InlineData("school-management", "branches")][InlineData("school-management", "groups")][InlineData("school-management", "people")][InlineData("vehicle-management", "vehicles")]
+    public async Task School_resources_are_read_only_from_the_bound_school_and_only_as_lists(string owner, string list)
+    {
+        var http = Context(owner, "mcp.get_school_resources", $"/api/v1/schools/{school}/{list}");
+        Assert.True(await ReadPreviewDelegation.AllowedAsync(http, owner, true));
+        Assert.Contains("mcp.get_school_resources", ReadPreviewDelegation.ResourceScopes(owner));
+        // Another school, one item, a write, another scope or another owner are all refused.
+        http.Request.Path = $"/api/v1/schools/{Guid.NewGuid()}/{list}"; Assert.False(await ReadPreviewDelegation.AllowedAsync(http, owner, true));
+        http.Request.Path = $"/api/v1/schools/{school}/{list}/11111111-1111-4111-8111-111111111111"; Assert.False(await ReadPreviewDelegation.AllowedAsync(http, owner, true));
+        http = Context(owner, "mcp.get_school_resources", $"/api/v1/schools/{school}/{list}", "POST"); Assert.False(await ReadPreviewDelegation.AllowedAsync(http, owner, true));
+        http = Context(owner, "mcp.get_my_enrollments", $"/api/v1/schools/{school}/{list}"); Assert.False(await ReadPreviewDelegation.AllowedAsync(http, owner, true));
+        var other = owner == "vehicle-management" ? "school-management" : "vehicle-management";
+        http = Context(other, "mcp.get_school_resources", $"/api/v1/schools/{school}/{list}"); Assert.False(await ReadPreviewDelegation.AllowedAsync(http, other, true));
+    }
     [Fact]
     public async Task Preview_POST_checks_the_owner_body_and_preserves_it_for_model_binding()
     {

@@ -55,7 +55,7 @@ public sealed class DomainTests
         Assert.Equal("school", ToolCatalog.Normalize("get_my_lessons", Wire.Element(new { from = "2030-01-01T00:00:00Z", to = "2030-01-02T00:00:00Z", scope = "school" }), school).GetProperty("scope").GetString());
         booking = System.Text.Json.Nodes.JsonNode.Parse(BusinessTests.Arguments("preview_lesson_booking").GetRawText())!.AsObject(); booking["endsAt"] = booking["startsAt"]!.DeepClone();
         Errors.ThrowsBusiness(() => ToolCatalog.Normalize("preview_lesson_booking", Wire.Element(booking), school));
-        Assert.Equal(6, ToolCatalog.All.Count);
+        Assert.Equal(7, ToolCatalog.All.Count);
         Assert.DoesNotContain(ToolCatalog.All, t => t.Name.StartsWith("create_", StringComparison.Ordinal) || t.Name.StartsWith("confirm", StringComparison.Ordinal));
     }
     [Fact]

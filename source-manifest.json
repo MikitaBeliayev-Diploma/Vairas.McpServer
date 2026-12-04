@@ -29,7 +29,17 @@
       "tool": "preview_lesson_rescheduling",
       "path": "Vairas.Scheduling/api/scheduling.openapi.json",
       "sha256": "5490f8ec424227351d4b809d7ee5cf52912cc20fceaa61598ad64738c6d1500d"
+    },
+    {
+      "tool": "get_school_resources",
+      "path": "Vairas.SchoolManagement/api/school-management.openapi.json",
+      "sha256": "2575d91420c360350fe1d4a43a3c4f633178496cc090d321f288c7d259180ab8"
+    },
+    {
+      "tool": "get_school_resources",
+      "path": "Vairas.VehicleManagement/api/vehicle-management.openapi.json",
+      "sha256": "bb609f8fec50c32d84db30d38845807724836340e2f4af1f563227e72a22f415"
     }
   ],
-  "outputContractSha256": "0b8190fcc2a20496f78ce29477c14b69910fb4b08bec29f66a85e599490f3f2c"
+  "outputContractSha256": "3016672f5d85a98eeb365a95b1ae29d8850ff7b772d1bc5dd0a8d15a6e8b6c57"
 }

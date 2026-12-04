@@ -415,5 +415,241 @@
       "sourceRevisions": {},
       "display": {}
     }
+  },
+  "get_school_resources": {
+    "type": "object",
+    "required": [
+      "branches",
+      "groups",
+      "people",
+      "vehicles",
+      "unavailable"
+    ],
+    "properties": {
+      "branches": {
+        "type": "array",
+        "maxItems": 40,
+        "items": {
+          "type": "object",
+          "required": [
+            "branchId",
+            "name",
+            "city",
+            "status"
+          ],
+          "properties": {
+            "branchId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "name": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "city": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "status": {
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "groups": {
+        "type": "array",
+        "maxItems": 40,
+        "items": {
+          "type": "object",
+          "required": [
+            "groupId",
+            "branchId",
+            "name",
+            "categoryCode"
+          ],
+          "properties": {
+            "groupId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "branchId": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            },
+            "name": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "categoryCode": {
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "people": {
+        "type": [
+          "null",
+          "array"
+        ],
+        "maxItems": 40,
+        "items": {
+          "type": "object",
+          "required": [
+            "userId",
+            "firstName",
+            "lastName",
+            "roles",
+            "studentId",
+            "teacherId"
+          ],
+          "properties": {
+            "userId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "firstName": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "lastName": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "studentId": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            },
+            "teacherId": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "vehicles": {
+        "type": [
+          "null",
+          "array"
+        ],
+        "maxItems": 40,
+        "items": {
+          "type": "object",
+          "required": [
+            "vehicleId",
+            "branchId",
+            "registrationNumber",
+            "manufacturer",
+            "model",
+            "transmission",
+            "status",
+            "categories",
+            "teacherIds"
+          ],
+          "properties": {
+            "vehicleId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "branchId": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            },
+            "registrationNumber": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "manufacturer": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "model": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "transmission": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "status": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "categories": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "teacherIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "unavailable": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "branches",
+            "groups",
+            "people",
+            "vehicles"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false
   }
 }

@@ -14,7 +14,9 @@ public Gateway catalogue and rejects browser origins. It owns no database.
 | `Vairas.McpServer.Tests` | xUnit protocol, delegation and confirmed-transport tests |
 
 `security/` holds the canonical copies of the shared delegation/action policy files that `scripts/sync-policy.py`
-distributes to the other services.
+distributes to the other services. A service that follows `Documentation/Backend/CONVENTIONS.md` (listed in
+`BY_TOPIC` in the script) keeps them in `Security/Delegation` and `Security/ConfirmedActions` under the namespace of
+that folder; the others keep byte-identical copies in `Security/`.
 
 ## Dependencies
 

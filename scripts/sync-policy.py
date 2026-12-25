@@ -10,7 +10,7 @@ CONFIRMED = ['LessonAction.cs', 'LessonActionBinding.cs', 'LessonActionReceipt.c
 # Services brought to Documentation/Backend/CONVENTIONS.md keep each policy in its own folder under Security/ and in
 # the namespace of that folder. Such a copy may differ from the canonical source in the names of the two shared
 # namespaces and nowhere else.
-BY_TOPIC = ['UserManagement', 'VehicleManagement']
+BY_TOPIC = ['UserManagement', 'VehicleManagement', 'Authentication']
 TOPICS = ['Delegation', 'ConfirmedActions']
 
 

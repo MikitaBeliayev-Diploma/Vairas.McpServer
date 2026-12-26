@@ -339,7 +339,8 @@
         ],
         "format": "int32"
       }
-    }
+    },
+    "description": "Derived current progress. Percent is null when the configured total is not applicable. ProgramVersionId and ProgramVersion name the requirement version the figures were calculated against (AC-034, AC-056, AC-059)."
   },
   "find_available_lessons": {
     "required": [

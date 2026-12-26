@@ -38,7 +38,7 @@
     {
       "tool": "get_school_resources",
       "path": "Vairas.VehicleManagement/api/vehicle-management.openapi.json",
-      "sha256": "bb609f8fec50c32d84db30d38845807724836340e2f4af1f563227e72a22f415"
+      "sha256": "b3172b982c4da09fc6574a0b1145591b0f75de1bbec50362f5983fe9b5d104b3"
     }
   ],
   "outputContractSha256": "3016672f5d85a98eeb365a95b1ae29d8850ff7b772d1bc5dd0a8d15a6e8b6c57"

@@ -8,7 +8,7 @@
     {
       "tool": "get_my_lessons",
       "path": "Vairas.Scheduling/api/scheduling.openapi.json",
-      "sha256": "5490f8ec424227351d4b809d7ee5cf52912cc20fceaa61598ad64738c6d1500d"
+      "sha256": "ab2bae21793942df030152d63687384c711911ac1d15e958c46eabe3dae17306"
     },
     {
       "tool": "get_student_training_progress",
@@ -18,17 +18,17 @@
     {
       "tool": "find_available_lessons",
       "path": "Vairas.Scheduling/api/scheduling.openapi.json",
-      "sha256": "5490f8ec424227351d4b809d7ee5cf52912cc20fceaa61598ad64738c6d1500d"
+      "sha256": "ab2bae21793942df030152d63687384c711911ac1d15e958c46eabe3dae17306"
     },
     {
       "tool": "preview_lesson_booking",
       "path": "Vairas.Scheduling/api/scheduling.openapi.json",
-      "sha256": "5490f8ec424227351d4b809d7ee5cf52912cc20fceaa61598ad64738c6d1500d"
+      "sha256": "ab2bae21793942df030152d63687384c711911ac1d15e958c46eabe3dae17306"
     },
     {
       "tool": "preview_lesson_rescheduling",
       "path": "Vairas.Scheduling/api/scheduling.openapi.json",
-      "sha256": "5490f8ec424227351d4b809d7ee5cf52912cc20fceaa61598ad64738c6d1500d"
+      "sha256": "ab2bae21793942df030152d63687384c711911ac1d15e958c46eabe3dae17306"
     },
     {
       "tool": "get_school_resources",
@@ -41,5 +41,5 @@
       "sha256": "b3172b982c4da09fc6574a0b1145591b0f75de1bbec50362f5983fe9b5d104b3"
     }
   ],
-  "outputContractSha256": "858bb2d7871383678a2c7c2664504a2afd59618d455365f62ef38cb49458b3f0"
+  "outputContractSha256": "2f9b2a1a198203a1d8e0bf8e001dc79bd7f8db34e216bf5e655e09111f0f8823"
 }

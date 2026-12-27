@@ -1,16 +1,16 @@
 # Vairas.McpServer — code coverage
 
-**Line coverage 78.79 %** (509/646 executable lines), branch coverage 67.59 % — threshold 70 % **met**. Generated 2026-11-25.
+**Line coverage 96.83 %** (1893/1955 executable lines), branch coverage 88.01 % — threshold 70 % **met**. Generated 2026-12-27.
 
 | Assembly | Line % | Lines | Branch % |
 |---|---:|---:|---:|
-| Vairas.McpServer | 72.41 | 315/435 | 58.33 |
-| Vairas.McpServer.Business | 91.94 | 194/211 | 83.27 |
+| Vairas.McpServer | 95.85 | 1246/1300 | 87.5 |
+| Vairas.McpServer.Business | 98.78 | 647/655 | 89.01 |
 
 ## How it was measured
 
 - Tool: coverlet (`XPlat Code Coverage`) driven by `Backend/local/coverage.py`; settings `Vairas.McpServer/coverage.runsettings` (migrations and test assemblies excluded).
-- Test projects: `Vairas.McpServer.Tests`; line hits of all test projects of the service are merged (maximum per line), so shared code is never counted twice.
+- Test projects: `Vairas.McpServer.Business.Tests`, `Vairas.McpServer.Tests`; line hits of all test projects of the service are merged (maximum per line), so shared code is never counted twice.
 - Filter: `TestCategory!=Broker`. Broker tests need the Service Bus emulator and are executed (and passed) separately by `local/test_all.py`.
 - The numbers are measured line coverage, not a statement about functional completeness; acceptance status is tracked in `Verification/ba-traceability.md` of the project workspace.
 
@@ -29,11 +29,11 @@ py -3 local/coverage.py --services Vairas.McpServer --filter "TestCategory!=Brok
 
 | File | Line % | Lines |
 |---|---:|---:|
-| `Vairas.McpServer.Business/ConflictException.cs` | 0.0 | 0/1 |
-| `Vairas.McpServer.Business/UnprocessableEntityException.cs` | 0.0 | 0/1 |
-| `Integrations/DelegatedTokens.cs` | 0.0 | 0/17 |
-| `Integrations/McpOwners.cs` | 0.0 | 0/58 |
-| `Integrations/WorkloadTokens.cs` | 0.0 | 0/15 |
-| `Vairas.McpServer.Business/McpErrors.cs` | 27.27 | 3/11 |
-| `Configuration/ConfigureKestrel.cs` | 40.0 | 2/5 |
-| `Vairas.McpServer.Business/Wire.cs` | 66.67 | 2/3 |
+| `Tools/ToolListHandler.cs` | 54.55 | 6/11 |
+| `Configuration/KestrelConfiguration.cs` | 57.14 | 4/7 |
+| `Configuration/TelemetryConfiguration.cs` | 73.91 | 17/23 |
+| `Configuration/AuthenticationConfiguration.cs` | 82.86 | 87/105 |
+| `Configuration/HealthChecksConfiguration.cs` | 85.71 | 6/7 |
+| `Tools/ToolCallHandler.cs` | 86.79 | 46/53 |
+| `Vairas.McpServer.Business/Security/ConfirmedActions/LessonActions.cs` | 91.8 | 56/61 |
+| `Security/Delegation/ReadPreviewDelegation.cs` | 93.98 | 78/83 |

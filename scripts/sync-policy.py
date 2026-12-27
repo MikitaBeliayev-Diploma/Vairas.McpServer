@@ -7,10 +7,9 @@ services = ['Authentication', 'Gateway', 'UserManagement', 'SchoolManagement', '
 READ_PREVIEW = ['DelegatedContext.cs', 'ReadPreviewDelegation.cs']
 CONFIRMED = ['LessonAction.cs', 'LessonActionBinding.cs', 'LessonActionReceipt.cs', 'LessonActions.cs', 'LessonAuthorization.cs', 'LessonAuthorizationQuery.cs']
 
-# Services brought to Documentation/Backend/CONVENTIONS.md keep each policy in its own folder under Security/ and in
-# the namespace of that folder. Such a copy may differ from the canonical source in the names of the two shared
+# Every service keeps each policy in its own folder under Security/ and in the namespace of that folder
+# (Documentation/Backend/CONVENTIONS.md). A copy may differ from the canonical source in the names of the two shared
 # namespaces and nowhere else.
-BY_TOPIC = ['UserManagement', 'VehicleManagement', 'Authentication', 'ChatBackend', 'LearningTracking', 'SchoolManagement', 'Scheduling', 'Gateway']
 TOPICS = ['Delegation', 'ConfirmedActions']
 # Services whose confirmed lesson actions are used by the business layer keep that policy in the Business project.
 CONFIRMED_IN_BUSINESS = ['ChatBackend', 'Scheduling', 'McpServer']
@@ -27,9 +26,6 @@ def copies(service, project, topic, names):
     security = root.parent / f'Vairas.{service}' / project / 'Security'
     for name in names:
         source = (root / 'security' / name).read_bytes()
-        if service not in BY_TOPIC:
-            yield security / name, source
-            continue
         assert f'namespace Vairas.{topic};'.encode() in source, name
         for shared in TOPICS:
             source = source.replace(f'Vairas.{shared}'.encode(), f'{project_of(service, shared)}.Security.{shared}'.encode())

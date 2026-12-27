@@ -9,14 +9,16 @@ public Gateway catalogue and rejects browser origins. It owns no database.
 
 | Project | Responsibility |
 |---|---|
-| `Vairas.McpServer` | HTTP host: `McpApplication` composition root, `Configuration/Configure*`, tool handlers, owner clients |
-| `Vairas.McpServer.Business` | Tool catalogue, rules and delegation contracts |
-| `Vairas.McpServer.Tests` | xUnit protocol, delegation and confirmed-transport tests |
+| `Vairas.McpServer` | HTTP host: the pipeline in `Program.cs`, `Configuration/` (registrations and validated options), `Middleware/` (the request boundary), `Tools/` (tool list and tool call handlers), `Integrations/` (clients of the owning services), `Security/` (delegation policy, token lifetime) |
+| `Vairas.McpServer.Business` | Tool catalogue, argument rules and the tool executor (`Services/`), the owner port (`Interfaces/`), refusals and their reasons (`Exceptions/`, `Constants/`), the confirmed-action contract (`Security/ConfirmedActions/`), frozen output schemas (`Contracts/`) |
+| `Vairas.McpServer.Business.Tests` | NUnit unit tests of the business logic |
+| `Vairas.McpServer.Tests` | NUnit tests of the host: unit tests laid out as the host is, and integration tests through the MCP SDK over HTTP (`Api/`) |
+
+The layout follows `Documentation/Backend/CONVENTIONS.md`.
 
 `security/` holds the canonical copies of the shared delegation/action policy files that `scripts/sync-policy.py`
-distributes to the other services. A service that follows `Documentation/Backend/CONVENTIONS.md` (listed in
-`BY_TOPIC` in the script) keeps them in `Security/Delegation` and `Security/ConfirmedActions` under the namespace of
-that folder; the others keep byte-identical copies in `Security/`.
+distributes to the other services. Every service keeps them in `Security/Delegation` and `Security/ConfirmedActions`
+under the namespace of that folder; a copy is never edited by hand.
 
 ## Dependencies
 
@@ -25,12 +27,12 @@ reads). Local origin `https://localhost:7900`.
 
 ## Essential configuration
 
-Options are bound and validated at startup (`Configuration/ConfigureOptions.cs`). Use `__` in environment variables.
+Options are bound and validated at startup (`Configuration/OptionsConfiguration.cs`). Use `__` in environment variables.
 
 | Section | Notes |
 |---|---|
 | `Mcp` | HTTPS `Authority` and exact `Resource`; `ToolSeconds` 1-20; `ConfirmedLessonActionsEnabled` |
-| `Dependencies` | exactly four private HTTPS `Resources`; HTTPS `AuthBaseUrl`, `SchoolBaseUrl`, `BusinessApiBaseUrl`; `ClientId` `mcp-server`; `ClientSecret` required outside Testing |
+| `Dependencies` | exactly five private HTTPS `Resources`; HTTPS `AuthBaseUrl`, `SchoolBaseUrl`, `BusinessApiBaseUrl`; `ClientId` `mcp-server`; `ClientSecret` required outside Testing |
 
 ## Run locally
 
@@ -44,7 +46,7 @@ The complete local stack is started from `../local/Start.ps1`.
 
 ```powershell
 dotnet test Vairas.McpServer.slnx
-./scripts/verify.ps1 -SkipIntegration           # tests with the coverage gate
+./scripts/verify.ps1 -SkipIntegration           # own tests with the coverage gate, without the neighbouring services
 ```
 
 API exports: `api/`. Extended notes, validation reports and evidence: `../../Documentation/Microservices architecture/IMPLEMENTED-ARCHITECTURE.md`.

@@ -92,7 +92,15 @@ public sealed class OwnerTransportTests
     )
     {
         var http = new OwnerHttp(_ =>
-            OwnerHttp.Json(new { code = kind, reason, title = "Not forwarded" }, (HttpStatusCode)answered)
+            OwnerHttp.Json(
+                new
+                {
+                    code = kind,
+                    reason,
+                    title = "Not forwarded",
+                },
+                (HttpStatusCode)answered
+            )
         );
         var error = await Errors.ThrowsBusinessAsync(() => Send(http));
         Assert.Equal(reason, error.Data["ownerCode"]);

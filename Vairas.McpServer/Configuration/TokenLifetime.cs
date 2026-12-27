@@ -8,6 +8,9 @@ namespace Vairas.McpServer.Configuration;
 public static class TokenLifetime
 {
     public static readonly TimeSpan StartTolerance = TimeSpan.FromSeconds(30);
+
     public static bool Valid(DateTime? notBefore, DateTime? expires, DateTime now) =>
-        expires is DateTime end && end.ToUniversalTime() > now && (notBefore is not DateTime start || start.ToUniversalTime() <= now + StartTolerance);
+        expires is DateTime end
+        && end.ToUniversalTime() > now
+        && (notBefore is not DateTime start || start.ToUniversalTime() <= now + StartTolerance);
 }

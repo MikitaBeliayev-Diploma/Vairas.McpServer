@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+
 namespace Vairas.McpServer.Business;
 
 /// <summary>Closed tool definition; previews hold no resource.</summary>

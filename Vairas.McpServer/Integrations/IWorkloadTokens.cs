@@ -4,6 +4,8 @@ using System.Text.Json;
 using Vairas.McpServer.Business;
 
 namespace Vairas.McpServer.Integrations;
-
 
-public interface IWorkloadTokens { Task<string> GetAsync(CancellationToken ct); }
+public interface IWorkloadTokens
+{
+    Task<string> GetAsync(CancellationToken ct);
+}

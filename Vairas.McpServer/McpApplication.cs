@@ -12,8 +12,8 @@ public static class McpApplication
 
         builder.Logging.AddJsonLogging();
         builder.WebHost.AddHardenedKestrel();
-        builder.Services
-            .AddMcpOptions(builder.Configuration)
+        builder
+            .Services.AddMcpOptions(builder.Configuration)
             .AddMcpServices()
             .AddOwnerHttpClients()
             .AddBearerAuthentication()

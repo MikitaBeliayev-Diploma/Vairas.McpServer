@@ -1,142 +1,86 @@
 {
   "service": "Vairas.McpServer",
-  "generated": "2026-11-25",
+  "generated": "2026-12-27",
   "tool": "coverlet (XPlat Code Coverage) via Backend/local/coverage.py",
   "filter": "TestCategory!=Broker (broker tests need the Service Bus emulator and run in local/test_all.py)",
   "threshold": 70,
   "thresholdMet": true,
   "total": {
-    "lines": 646,
-    "covered": 509,
-    "branches": 725,
-    "branchesCovered": 490,
-    "linePercent": 78.79,
-    "branchPercent": 67.59
+    "lines": 1955,
+    "covered": 1893,
+    "branches": 809,
+    "branchesCovered": 712,
+    "linePercent": 96.83,
+    "branchPercent": 88.01
   },
   "assemblies": {
     "Vairas.McpServer": {
-      "lines": 435,
-      "covered": 315,
-      "branches": 456,
-      "branchesCovered": 266,
-      "linePercent": 72.41,
-      "branchPercent": 58.33
+      "lines": 1300,
+      "covered": 1246,
+      "branches": 536,
+      "branchesCovered": 469,
+      "linePercent": 95.85,
+      "branchPercent": 87.5
     },
     "Vairas.McpServer.Business": {
-      "lines": 211,
-      "covered": 194,
-      "branches": 269,
-      "branchesCovered": 224,
-      "linePercent": 91.94,
-      "branchPercent": 83.27
+      "lines": 655,
+      "covered": 647,
+      "branches": 273,
+      "branchesCovered": 243,
+      "linePercent": 98.78,
+      "branchPercent": 89.01
     }
   },
   "files": {
-    "Vairas.McpServer.Business/ConflictException.cs": {
-      "lines": 1,
-      "covered": 0,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 0.0,
-      "branchPercent": 100.0
-    },
-    "Vairas.McpServer.Business/UnprocessableEntityException.cs": {
-      "lines": 1,
-      "covered": 0,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 0.0,
-      "branchPercent": 100.0
-    },
-    "Integrations/DelegatedTokens.cs": {
-      "lines": 17,
-      "covered": 0,
-      "branches": 22,
-      "branchesCovered": 0,
-      "linePercent": 0.0,
-      "branchPercent": 0.0
-    },
-    "Integrations/McpOwners.cs": {
-      "lines": 58,
-      "covered": 0,
-      "branches": 44,
-      "branchesCovered": 0,
-      "linePercent": 0.0,
-      "branchPercent": 0.0
-    },
-    "Integrations/WorkloadTokens.cs": {
-      "lines": 15,
-      "covered": 0,
-      "branches": 22,
-      "branchesCovered": 0,
-      "linePercent": 0.0,
-      "branchPercent": 0.0
-    },
-    "Vairas.McpServer.Business/McpErrors.cs": {
+    "Tools/ToolListHandler.cs": {
       "lines": 11,
-      "covered": 3,
-      "branches": 14,
-      "branchesCovered": 0,
-      "linePercent": 27.27,
-      "branchPercent": 0.0
-    },
-    "Configuration/ConfigureKestrel.cs": {
-      "lines": 5,
-      "covered": 2,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 40.0,
-      "branchPercent": 100.0
-    },
-    "Vairas.McpServer.Business/Wire.cs": {
-      "lines": 3,
-      "covered": 2,
-      "branches": 2,
-      "branchesCovered": 0,
-      "linePercent": 66.67,
-      "branchPercent": 0.0
-    },
-    "Configuration/Options/DependencyOptionsValidator.cs": {
-      "lines": 10,
-      "covered": 8,
-      "branches": 18,
-      "branchesCovered": 9,
-      "linePercent": 80.0,
-      "branchPercent": 50.0
-    },
-    "Integrations/OwnerTransport.cs": {
-      "lines": 28,
-      "covered": 23,
-      "branches": 42,
-      "branchesCovered": 21,
-      "linePercent": 82.14,
-      "branchPercent": 50.0
-    },
-    "Configuration/ConfigureAuthentication.cs": {
-      "lines": 23,
-      "covered": 19,
-      "branches": 20,
-      "branchesCovered": 7,
-      "linePercent": 82.61,
-      "branchPercent": 35.0
-    },
-    "Configuration/ConfigureMcpServer.cs": {
-      "lines": 38,
-      "covered": 32,
+      "covered": 6,
       "branches": 4,
       "branchesCovered": 2,
-      "linePercent": 84.21,
+      "linePercent": 54.55,
       "branchPercent": 50.0
     },
-    "Boundary.cs": {
-      "lines": 33,
-      "covered": 28,
-      "branches": 34,
-      "branchesCovered": 21,
-      "linePercent": 84.85,
-      "branchPercent": 61.76
+    "Configuration/KestrelConfiguration.cs": {
+      "lines": 7,
+      "covered": 4,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 57.14,
+      "branchPercent": 100.0
     },
-    "Vairas.McpServer.Business/Security/LessonActions.cs": {
+    "Configuration/TelemetryConfiguration.cs": {
+      "lines": 23,
+      "covered": 17,
+      "branches": 4,
+      "branchesCovered": 2,
+      "linePercent": 73.91,
+      "branchPercent": 50.0
+    },
+    "Configuration/AuthenticationConfiguration.cs": {
+      "lines": 105,
+      "covered": 87,
+      "branches": 20,
+      "branchesCovered": 8,
+      "linePercent": 82.86,
+      "branchPercent": 40.0
+    },
+    "Configuration/HealthChecksConfiguration.cs": {
+      "lines": 7,
+      "covered": 6,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 85.71,
+      "branchPercent": 100.0
+    },
+    "Tools/ToolCallHandler.cs": {
+      "lines": 53,
+      "covered": 46,
+      "branches": 20,
+      "branchesCovered": 13,
+      "linePercent": 86.79,
+      "branchPercent": 65.0
+    },
+    "Vairas.McpServer.Business/Security/ConfirmedActions/LessonActions.cs": {
       "lines": 61,
       "covered": 56,
       "branches": 88,
@@ -144,55 +88,79 @@
       "linePercent": 91.8,
       "branchPercent": 76.14
     },
-    "Security/ReadPreviewDelegation.cs": {
-      "lines": 80,
-      "covered": 75,
-      "branches": 142,
-      "branchesCovered": 121,
-      "linePercent": 93.75,
-      "branchPercent": 85.21
+    "Security/Delegation/ReadPreviewDelegation.cs": {
+      "lines": 83,
+      "covered": 78,
+      "branches": 156,
+      "branchesCovered": 136,
+      "linePercent": 93.98,
+      "branchPercent": 87.18
     },
-    "Vairas.McpServer.Business/McpRules.cs": {
-      "lines": 47,
-      "covered": 46,
-      "branches": 59,
-      "branchesCovered": 58,
-      "linePercent": 97.87,
-      "branchPercent": 98.31
+    "Vairas.McpServer.Business/Services/ToolExecutor.cs": {
+      "lines": 45,
+      "covered": 43,
+      "branches": 20,
+      "branchesCovered": 15,
+      "linePercent": 95.56,
+      "branchPercent": 75.0
     },
-    "Vairas.McpServer.Business/BadRequestException.cs": {
-      "lines": 1,
-      "covered": 1,
+    "Middleware/RequestBoundaryMiddleware.cs": {
+      "lines": 100,
+      "covered": 97,
+      "branches": 36,
+      "branchesCovered": 34,
+      "linePercent": 97.0,
+      "branchPercent": 94.44
+    },
+    "Integrations/ConfirmedLessonTransport.cs": {
+      "lines": 172,
+      "covered": 168,
+      "branches": 82,
+      "branchesCovered": 70,
+      "linePercent": 97.67,
+      "branchPercent": 85.37
+    },
+    "Integrations/SchoolResourcesReader.cs": {
+      "lines": 125,
+      "covered": 123,
+      "branches": 28,
+      "branchesCovered": 20,
+      "linePercent": 98.4,
+      "branchPercent": 71.43
+    },
+    "Vairas.McpServer.Business/Services/CanonicalJson.cs": {
+      "lines": 92,
+      "covered": 91,
+      "branches": 41,
+      "branchesCovered": 40,
+      "linePercent": 98.91,
+      "branchPercent": 97.56
+    },
+    "Configuration/IntegrationsConfiguration.cs": {
+      "lines": 16,
+      "covered": 16,
       "branches": 0,
       "branchesCovered": 0,
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Vairas.McpServer.Business/BusinessException.cs": {
-      "lines": 1,
-      "covered": 1,
+    "Configuration/LoggingConfiguration.cs": {
+      "lines": 5,
+      "covered": 5,
       "branches": 0,
       "branchesCovered": 0,
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Vairas.McpServer.Business/ForbiddenException.cs": {
-      "lines": 1,
-      "covered": 1,
+    "Configuration/McpToolsConfiguration.cs": {
+      "lines": 16,
+      "covered": 16,
       "branches": 0,
       "branchesCovered": 0,
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Vairas.McpServer.Business/NotFoundException.cs": {
-      "lines": 1,
-      "covered": 1,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Vairas.McpServer.Business/OutputContracts.cs": {
+    "Configuration/Options/DependencyOptions.cs": {
       "lines": 8,
       "covered": 8,
       "branches": 0,
@@ -200,7 +168,47 @@
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Vairas.McpServer.Business/ServiceUnavailableException.cs": {
+    "Configuration/Options/DependencyOptionsValidator.cs": {
+      "lines": 22,
+      "covered": 22,
+      "branches": 18,
+      "branchesCovered": 18,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Configuration/Options/HttpsOrigin.cs": {
+      "lines": 7,
+      "covered": 7,
+      "branches": 8,
+      "branchesCovered": 8,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Configuration/Options/McpOptionsValidator.cs": {
+      "lines": 8,
+      "covered": 8,
+      "branches": 8,
+      "branchesCovered": 8,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Configuration/OptionsConfiguration.cs": {
+      "lines": 15,
+      "covered": 15,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Configuration/RateLimitingConfiguration.cs": {
+      "lines": 18,
+      "covered": 18,
+      "branches": 2,
+      "branchesCovered": 2,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Constants/IntegrationConstants.cs": {
       "lines": 1,
       "covered": 1,
       "branches": 0,
@@ -208,55 +216,87 @@
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Vairas.McpServer.Business/ToolCatalog.cs": {
-      "lines": 54,
-      "covered": 54,
-      "branches": 86,
-      "branchesCovered": 84,
+    "DependencyInjection.cs": {
+      "lines": 10,
+      "covered": 10,
+      "branches": 0,
+      "branchesCovered": 0,
       "linePercent": 100.0,
-      "branchPercent": 97.67
+      "branchPercent": 100.0
     },
-    "Vairas.McpServer.Business/ToolExecutor.cs": {
-      "lines": 19,
-      "covered": 19,
-      "branches": 20,
-      "branchesCovered": 15,
+    "Integrations/DelegatedTokens.cs": {
+      "lines": 43,
+      "covered": 43,
+      "branches": 22,
+      "branchesCovered": 22,
       "linePercent": 100.0,
-      "branchPercent": 75.0
+      "branchPercent": 100.0
     },
-    "Vairas.McpServer.Business/UnauthorizedException.cs": {
-      "lines": 1,
-      "covered": 1,
+    "Integrations/McpOwners.cs": {
+      "lines": 203,
+      "covered": 203,
+      "branches": 52,
+      "branchesCovered": 51,
+      "linePercent": 100.0,
+      "branchPercent": 98.08
+    },
+    "Integrations/OwnerTransport.cs": {
+      "lines": 107,
+      "covered": 107,
+      "branches": 54,
+      "branchesCovered": 53,
+      "linePercent": 100.0,
+      "branchPercent": 98.15
+    },
+    "Integrations/WorkloadTokens.cs": {
+      "lines": 53,
+      "covered": 53,
+      "branches": 16,
+      "branchesCovered": 16,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Mappings/DelegatedContextMappings.cs": {
+      "lines": 11,
+      "covered": 11,
       "branches": 0,
       "branchesCovered": 0,
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
     "Program.cs": {
-      "lines": 1,
-      "covered": 1,
+      "lines": 13,
+      "covered": 13,
       "branches": 0,
       "branchesCovered": 0,
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "McpApplication.cs": {
-      "lines": 23,
-      "covered": 23,
-      "branches": 2,
-      "branchesCovered": 1,
+    "Security/Tokens/TokenLifetime.cs": {
+      "lines": 6,
+      "covered": 6,
+      "branches": 6,
+      "branchesCovered": 6,
       "linePercent": 100.0,
-      "branchPercent": 50.0
+      "branchPercent": 100.0
     },
-    "Security/Catalog.cs": {
-      "lines": 7,
-      "covered": 7,
+    "Tools/LessonActionCatalog.cs": {
+      "lines": 25,
+      "covered": 25,
       "branches": 0,
       "branchesCovered": 0,
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Security/LessonActionCatalog.cs": {
+    "Tools/ReadPreviewCatalog.cs": {
+      "lines": 21,
+      "covered": 21,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Utils/HttpContextExtensions.cs": {
       "lines": 6,
       "covered": 6,
       "branches": 0,
@@ -264,71 +304,15 @@
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Integrations/ConfirmedLessonTransport.cs": {
-      "lines": 39,
-      "covered": 39,
-      "branches": 84,
-      "branchesCovered": 72,
-      "linePercent": 100.0,
-      "branchPercent": 85.71
-    },
-    "Configuration/ConfigureDependencyInjection.cs": {
-      "lines": 8,
-      "covered": 8,
+    "Vairas.McpServer.Business/Constants/FailureReasons.cs": {
+      "lines": 112,
+      "covered": 112,
       "branches": 0,
       "branchesCovered": 0,
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Configuration/ConfigureHealthChecks.cs": {
-      "lines": 5,
-      "covered": 5,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Configuration/ConfigureHttpClients.cs": {
-      "lines": 8,
-      "covered": 8,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Configuration/ConfigureLogging.cs": {
-      "lines": 5,
-      "covered": 5,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Configuration/ConfigureOptions.cs": {
-      "lines": 9,
-      "covered": 9,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Configuration/ConfigureRateLimiting.cs": {
-      "lines": 5,
-      "covered": 5,
-      "branches": 2,
-      "branchesCovered": 2,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Configuration/ConfigureTelemetry.cs": {
-      "lines": 7,
-      "covered": 7,
-      "branches": 4,
-      "branchesCovered": 2,
-      "linePercent": 100.0,
-      "branchPercent": 50.0
-    },
-    "Configuration/Options/DependencyOptions.cs": {
+    "Vairas.McpServer.Business/Constants/ToolLimits.cs": {
       "lines": 1,
       "covered": 1,
       "branches": 0,
@@ -336,21 +320,117 @@
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Configuration/Options/HttpsOrigin.cs": {
-      "lines": 1,
-      "covered": 1,
-      "branches": 8,
-      "branchesCovered": 4,
-      "linePercent": 100.0,
-      "branchPercent": 50.0
-    },
-    "Configuration/Options/McpOptionsValidator.cs": {
+    "Vairas.McpServer.Business/Constants/ToolScopes.cs": {
       "lines": 3,
       "covered": 3,
-      "branches": 8,
-      "branchesCovered": 4,
+      "branches": 0,
+      "branchesCovered": 0,
       "linePercent": 100.0,
-      "branchPercent": 50.0
+      "branchPercent": 100.0
+    },
+    "Vairas.McpServer.Business/DependencyInjection.cs": {
+      "lines": 4,
+      "covered": 4,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.McpServer.Business/Exceptions/BadRequestException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.McpServer.Business/Exceptions/ConflictException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.McpServer.Business/Exceptions/ForbiddenException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.McpServer.Business/Exceptions/NotFoundException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.McpServer.Business/Exceptions/ServiceUnavailableException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.McpServer.Business/Exceptions/UnauthorizedException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.McpServer.Business/Exceptions/UnprocessableEntityException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.McpServer.Business/Exceptions/VairasBaseException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.McpServer.Business/Services/InputRules.cs": {
+      "lines": 31,
+      "covered": 31,
+      "branches": 18,
+      "branchesCovered": 18,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.McpServer.Business/Services/OutputContracts.cs": {
+      "lines": 15,
+      "covered": 15,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.McpServer.Business/Services/ToolCatalog.cs": {
+      "lines": 273,
+      "covered": 273,
+      "branches": 106,
+      "branchesCovered": 103,
+      "linePercent": 100.0,
+      "branchPercent": 97.17
+    },
+    "Vairas.McpServer.Business/Services/Wire.cs": {
+      "lines": 10,
+      "covered": 10,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
     }
   }
 }

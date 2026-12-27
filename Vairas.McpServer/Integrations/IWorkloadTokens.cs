@@ -1,10 +1,6 @@
-using System.Net.Http.Headers;
-using System.Net.Http.Json;
-using System.Text.Json;
-using Vairas.McpServer.Business;
-
 namespace Vairas.McpServer.Integrations;
 
+/// <summary>The token this server calls the owning services with as itself, when no user takes part in the call.</summary>
 public interface IWorkloadTokens
 {
     Task<string> GetAsync(CancellationToken ct);

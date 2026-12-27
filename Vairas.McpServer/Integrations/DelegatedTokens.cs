@@ -1,12 +1,13 @@
-using System.Net.Http.Json;
-using Vairas.McpServer.Business;
-using Vairas.McpServer.Configuration.Options;
-using Vairas.McpServer.Security.Delegation;
-
 namespace Vairas.McpServer.Integrations;
 
-public sealed class DelegatedTokens(IHttpClientFactory clients, DependencyOptions options)
+/// <summary>
+/// Exchanges the token the server was called with for a token of the same user that one owning service accepts.
+/// Such a token names one scope and one school and lives for a minute at most.
+/// </summary>
+public sealed class DelegatedTokens(HttpClient http, DependencyOptions options)
 {
+    private const int LongestLifetimeSeconds = 60;
+
     public async Task<string> ForOwnerAsync(McpActor actor, string owner, string scope, CancellationToken ct)
     {
         if (
@@ -14,12 +15,12 @@ public sealed class DelegatedTokens(IHttpClientFactory clients, DependencyOption
             || !options.Resources.TryGetValue(owner, out var resource)
         )
         {
-            throw McpErrors.Invalid("TOOL_NOT_ALLOWED");
+            throw new BadRequestException(FailureReasons.ToolNotAllowed);
         }
 
         using var request = new HttpRequestMessage(
             HttpMethod.Post,
-            new Uri(new Uri(options.AuthBaseUrl), "connect/token")
+            new Uri(new Uri(options.AuthBaseUrl), IntegrationConstants.TokenPath)
         )
         {
             Content = new FormUrlEncodedContent(
@@ -36,33 +37,25 @@ public sealed class DelegatedTokens(IHttpClientFactory clients, DependencyOption
                 }
             ),
         };
-        using var response = await clients.CreateClient("owners").SendAsync(request, ct);
+        using var response = await http.SendAsync(request, ct);
         if (!response.IsSuccessStatusCode)
         {
-            throw McpErrors.Dependency("DELEGATION_REJECTED");
+            throw new ServiceUnavailableException(FailureReasons.DelegationRejected);
         }
 
-        var reply = await response.Content.ReadFromJsonAsync<Reply>(cancellationToken: ct);
+        var reply = await response.Content.ReadFromJsonAsync<DelegatedTokenResponse>(cancellationToken: ct);
         if (
             reply is null
-            || reply.TokenType != "Bearer"
+            || reply.TokenType != SecurityConstants.BearerScheme
             || reply.Scope != scope
-            || reply.ExpiresIn is < 1 or > 60
+            || reply.ExpiresIn is < 1 or > LongestLifetimeSeconds
             || reply.IssuedTokenType != ReadPreviewDelegation.AccessTokenType
             || string.IsNullOrWhiteSpace(reply.AccessToken)
         )
         {
-            throw McpErrors.Dependency("DELEGATION_REJECTED");
+            throw new ServiceUnavailableException(FailureReasons.DelegationRejected);
         }
 
         return reply.AccessToken;
     }
-
-    private sealed record Reply(
-        [property: System.Text.Json.Serialization.JsonPropertyName("access_token")] string AccessToken,
-        [property: System.Text.Json.Serialization.JsonPropertyName("issued_token_type")] string IssuedTokenType,
-        [property: System.Text.Json.Serialization.JsonPropertyName("token_type")] string TokenType,
-        [property: System.Text.Json.Serialization.JsonPropertyName("expires_in")] int ExpiresIn,
-        string Scope
-    );
 }

@@ -3,7 +3,7 @@ using System.Net.Http.Json;
 using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.AspNetCore.Http;
-using Vairas.ConfirmedActions;
+using Vairas.McpServer.Business.Security.ConfirmedActions;
 using Vairas.McpServer.Business;
 using Vairas.McpServer.Integrations;
 using Xunit;

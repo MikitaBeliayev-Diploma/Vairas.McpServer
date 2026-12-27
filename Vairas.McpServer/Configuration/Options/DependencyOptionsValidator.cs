@@ -9,7 +9,7 @@ public sealed class DependencyOptionsValidator(IHostEnvironment environment) : I
     {
         if (!HttpsOrigin.IsValid(dependencies.AuthBaseUrl) || !HttpsOrigin.IsValid(dependencies.SchoolBaseUrl) || !HttpsOrigin.IsValid(dependencies.BusinessApiBaseUrl)
             || dependencies.Resources.Count != 5
-            || dependencies.Resources.Any(p => Vairas.Delegation.ReadPreviewDelegation.ResourceScopes(p.Key).Length == 0 || !HttpsOrigin.IsValid(p.Value))
+            || dependencies.Resources.Any(p => Vairas.McpServer.Security.Delegation.ReadPreviewDelegation.ResourceScopes(p.Key).Length == 0 || !HttpsOrigin.IsValid(p.Value))
             || dependencies.ClientId != "mcp-server")
             return ValidateOptionsResult.Fail("Configure private HTTPS MCP and owner resources.");
         if (!environment.IsEnvironment("Testing") && string.IsNullOrWhiteSpace(dependencies.ClientSecret))

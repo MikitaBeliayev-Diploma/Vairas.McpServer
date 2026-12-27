@@ -1,5 +1,5 @@
 using System.Net.Http.Json;
-using Vairas.Delegation;
+using Vairas.McpServer.Security.Delegation;
 using Vairas.McpServer.Business;
 using Vairas.McpServer.Configuration.Options;
 namespace Vairas.McpServer.Integrations;

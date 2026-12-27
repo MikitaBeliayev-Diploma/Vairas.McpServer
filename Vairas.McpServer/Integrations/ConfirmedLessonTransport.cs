@@ -2,7 +2,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Security.Claims;
 using System.Text.Json;
-using Vairas.ConfirmedActions;
+using Vairas.McpServer.Business.Security.ConfirmedActions;
 using Vairas.McpServer.Business;
 using Vairas.McpServer.Configuration.Options;
 namespace Vairas.McpServer.Integrations;

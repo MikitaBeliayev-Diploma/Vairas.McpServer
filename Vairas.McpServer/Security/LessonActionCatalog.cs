@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using ModelContextProtocol.Protocol;
-using Vairas.ConfirmedActions;
+using Vairas.McpServer.Business.Security.ConfirmedActions;
 namespace Vairas.McpServer.Security;
 
 public static class LessonActionCatalog

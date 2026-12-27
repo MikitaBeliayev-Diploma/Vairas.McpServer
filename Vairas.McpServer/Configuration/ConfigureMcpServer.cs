@@ -2,7 +2,7 @@ using System.Security.Claims;
 using System.Text.Json;
 using ModelContextProtocol.AspNetCore;
 using ModelContextProtocol.Protocol;
-using Vairas.Delegation;
+using Vairas.McpServer.Security.Delegation;
 using Vairas.McpServer.Configuration.Options;
 using Vairas.McpServer.Business;
 using Vairas.McpServer.Integrations;
@@ -19,7 +19,7 @@ public static class ConfigureMcpServer
                 .WithListToolsHandler((request, _) =>
                 {
                     var principal = request.Services!.GetRequiredService<IHttpContextAccessor>().HttpContext!.User;
-                    var tools = Vairas.ConfirmedActions.LessonActions.IsExecution(principal) ? LessonActionCatalog.For(Vairas.ConfirmedActions.LessonActions.Tool(Vairas.ConfirmedActions.LessonActions.Parse(principal, 1).Kind)) : principal.FindFirstValue("sub") == "chat-backend" ? LessonActionCatalog.For("resolve_lesson_action") : Catalog.Tools;
+                    var tools = Vairas.McpServer.Business.Security.ConfirmedActions.LessonActions.IsExecution(principal) ? LessonActionCatalog.For(Vairas.McpServer.Business.Security.ConfirmedActions.LessonActions.Tool(Vairas.McpServer.Business.Security.ConfirmedActions.LessonActions.Parse(principal, 1).Kind)) : principal.FindFirstValue("sub") == "chat-backend" ? LessonActionCatalog.For("resolve_lesson_action") : Catalog.Tools;
                     return ValueTask.FromResult(new ListToolsResult { Tools = tools });
                 })
                 .WithCallToolHandler(async (request, ct) =>
@@ -28,10 +28,10 @@ public static class ConfigureMcpServer
                     using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct, http.RequestAborted); timeout.CancelAfter(TimeSpan.FromSeconds(http.RequestServices.GetRequiredService<McpOptions>().ToolSeconds));
                     try
                     {
-                        if (Vairas.ConfirmedActions.LessonActions.IsExecution(http.User) || http.User.FindFirstValue("sub") == "chat-backend")
+                        if (Vairas.McpServer.Business.Security.ConfirmedActions.LessonActions.IsExecution(http.User) || http.User.FindFirstValue("sub") == "chat-backend")
                         {
                             var payload = Wire.Element(request.Params?.Arguments ?? new Dictionary<string, JsonElement>());
-                            var action = payload.Deserialize<Vairas.ConfirmedActions.LessonAction>(Vairas.ConfirmedActions.LessonActions.Json) ?? throw McpErrors.Invalid();
+                            var action = payload.Deserialize<Vairas.McpServer.Business.Security.ConfirmedActions.LessonAction>(Vairas.McpServer.Business.Security.ConfirmedActions.LessonActions.Json) ?? throw McpErrors.Invalid();
                             var receipt = await request.Services!.GetRequiredService<ConfirmedLessonTransport>().CallAsync(request.Params!.Name, action, http.User, http.Request.Headers.Authorization.ToString()[7..], timeout.Token);
                             var output = Wire.Element(receipt);
                             return new CallToolResult { StructuredContent = output, Content = [new TextContentBlock { Text = output.GetRawText() }] };

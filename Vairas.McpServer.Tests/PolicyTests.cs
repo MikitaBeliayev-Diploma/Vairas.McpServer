@@ -1,7 +1,7 @@
 using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Http;
-using Vairas.Delegation;
+using Vairas.McpServer.Security.Delegation;
 using Xunit;
 namespace Vairas.McpServer.Tests;
 

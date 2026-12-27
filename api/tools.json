@@ -100,7 +100,8 @@
                     "string"
                   ]
                 }
-              }
+              },
+              "description": "One school-specific enrollment; no learning hours or programme ownership. StudentName is filled only in the school-wide list for a current administrator of the school, and only when User Management answers."
             }
           }
         },
@@ -270,7 +271,8 @@
                   ],
                   "description": "Immutable reason recorded when the practical lesson was scheduled; null when none was given."
                 }
-              }
+              },
+              "description": "Saved lesson view, independent of EF entities."
             }
           }
         },
@@ -421,7 +423,8 @@
             ],
             "format": "int32"
           }
-        }
+        },
+        "description": "Derived current progress. Percent is null when the configured total is not applicable. ProgramVersionId and ProgramVersion name the requirement version the figures were calculated against (AC-034, AC-056, AC-059)."
       },
       "annotations": {
         "title": null,
@@ -512,10 +515,12 @@
                   "type": "string",
                   "format": "date-time"
                 }
-              }
+              },
+              "description": "Half-open UTC interval."
             }
           }
-        }
+        },
+        "description": "Bounded provisional slots, without reservations."
       },
       "annotations": {
         "title": null,
@@ -855,7 +860,8 @@
           "arguments": {},
           "sourceRevisions": {},
           "display": {}
-        }
+        },
+        "description": "Exact advisory owner basis. No lesson, operation, claim or event is written."
       },
       "annotations": {
         "title": null,
@@ -930,7 +936,8 @@
           "arguments": {},
           "sourceRevisions": {},
           "display": {}
-        }
+        },
+        "description": "Exact advisory owner basis. No lesson, operation, claim or event is written."
       },
       "annotations": {
         "title": null,

@@ -218,7 +218,8 @@
               ],
               "description": "Immutable reason recorded when the practical lesson was scheduled; null when none was given."
             }
-          }
+          },
+          "description": "Saved lesson view, independent of EF entities."
         }
       }
     },
@@ -371,10 +372,12 @@
               "type": "string",
               "format": "date-time"
             }
-          }
+          },
+          "description": "Half-open UTC interval."
         }
       }
-    }
+    },
+    "description": "Bounded provisional slots, without reservations."
   },
   "preview_lesson_booking": {
     "required": [
@@ -395,7 +398,8 @@
       "arguments": {},
       "sourceRevisions": {},
       "display": {}
-    }
+    },
+    "description": "Exact advisory owner basis. No lesson, operation, claim or event is written."
   },
   "preview_lesson_rescheduling": {
     "required": [
@@ -416,7 +420,8 @@
       "arguments": {},
       "sourceRevisions": {},
       "display": {}
-    }
+    },
+    "description": "Exact advisory owner basis. No lesson, operation, claim or event is written."
   },
   "get_school_resources": {
     "type": "object",

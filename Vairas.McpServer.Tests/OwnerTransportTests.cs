@@ -82,6 +82,34 @@ public sealed class OwnerTransportTests
     }
 
     [Theory]
+    [InlineData(409, "RESOURCE_CONFLICT", "RESOURCE_UNAVAILABLE")]
+    [InlineData(422, "BUSINESS_RULE_REJECTED", "HARD_CONSTRAINT_VIOLATION")]
+    [InlineData(400, "VALIDATION_FAILED", "QUERY_WINDOW_EXCEEDED")]
+    public async Task A_business_refusal_that_names_its_reason_keeps_the_reason_and_not_the_kind(
+        int answered,
+        string kind,
+        string reason
+    )
+    {
+        var http = new OwnerHttp(_ =>
+            OwnerHttp.Json(new { code = kind, reason, title = "Not forwarded" }, (HttpStatusCode)answered)
+        );
+        var error = await Errors.ThrowsBusinessAsync(() => Send(http));
+        Assert.Equal(reason, error.Data["ownerCode"]);
+    }
+
+    [Theory]
+    [InlineData("""{"code":"RESOURCE_CONFLICT","reason":"lower_case"}""")]
+    [InlineData("""{"code":"RESOURCE_CONFLICT","reason":7}""")]
+    [InlineData("""{"code":"RESOURCE_CONFLICT","reason":null}""")]
+    public async Task A_reason_that_is_not_a_stable_code_leaves_the_code_of_the_kind(string body)
+    {
+        var http = new OwnerHttp(_ => OwnerHttp.Json(body, HttpStatusCode.Conflict));
+        var error = await Errors.ThrowsBusinessAsync(() => Send(http));
+        Assert.Equal("RESOURCE_CONFLICT", error.Data["ownerCode"]);
+    }
+
+    [Theory]
     [InlineData("""{"code":"lower_case"}""")]
     [InlineData("""{"code":7}""")]
     [InlineData("""{"title":"No code"}""")]

@@ -31,7 +31,8 @@ public sealed class OwnerTransport(IHttpClientFactory clients, IWorkloadTokens w
     }
     /// <summary>
     /// A business refusal (400, 409, 422) keeps the owner's stable machine code, so the assistant can tell the person why.
-    /// Owner codes never identify another school's data; the response text itself is not forwarded.
+    /// An owner that answers the kind of the refusal in <c>code</c> names what exactly was refused in <c>reason</c>; that is
+    /// the code kept. Owner codes never identify another school's data; the response text itself is not forwarded.
     /// </summary>
     private static async Task<BusinessException?> Refusal(HttpResponseMessage response, CancellationToken ct)
     {
@@ -40,12 +41,19 @@ public sealed class OwnerTransport(IHttpClientFactory clients, IWorkloadTokens w
         try
         {
             var text = await response.Content.ReadAsStringAsync(ct);
-            if (text.Length <= 4096 && JsonDocument.Parse(text).RootElement.TryGetProperty("code", out var code) && code.ValueKind == JsonValueKind.String &&
-                System.Text.RegularExpressions.Regex.IsMatch(code.GetString()!, "^[A-Z][A-Z_]{2,63}$")) refusal.Data["ownerCode"] = code.GetString();
+            if (text.Length <= 4096)
+            {
+                var problem = JsonDocument.Parse(text).RootElement;
+                var ownerCode = StableCode(problem, "reason") ?? StableCode(problem, "code");
+                if (ownerCode is not null) refusal.Data["ownerCode"] = ownerCode;
+            }
         }
         catch (Exception e) when (e is JsonException or HttpRequestException or InvalidOperationException) { }
         return refusal;
     }
+    private static string? StableCode(JsonElement problem, string name) =>
+        problem.ValueKind == JsonValueKind.Object && problem.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String &&
+        System.Text.RegularExpressions.Regex.IsMatch(value.GetString()!, "^[A-Z][A-Z_]{2,63}$") ? value.GetString() : null;
     private static void ValidateObject(JsonElement element)
     {
         if (element.ValueKind == JsonValueKind.Object)

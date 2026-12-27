@@ -10,8 +10,16 @@ CONFIRMED = ['LessonAction.cs', 'LessonActionBinding.cs', 'LessonActionReceipt.c
 # Services brought to Documentation/Backend/CONVENTIONS.md keep each policy in its own folder under Security/ and in
 # the namespace of that folder. Such a copy may differ from the canonical source in the names of the two shared
 # namespaces and nowhere else.
-BY_TOPIC = ['UserManagement', 'VehicleManagement', 'Authentication', 'ChatBackend', 'LearningTracking', 'SchoolManagement']
+BY_TOPIC = ['UserManagement', 'VehicleManagement', 'Authentication', 'ChatBackend', 'LearningTracking', 'SchoolManagement', 'Scheduling']
 TOPICS = ['Delegation', 'ConfirmedActions']
+# Services whose confirmed lesson actions are used by the business layer keep that policy in the Business project.
+CONFIRMED_IN_BUSINESS = ['ChatBackend', 'Scheduling', 'McpServer']
+
+
+def project_of(service, topic):
+    """The project of a service that holds a policy."""
+    business = topic == 'ConfirmedActions' and service in CONFIRMED_IN_BUSINESS
+    return f'Vairas.{service}.Business' if business else f'Vairas.{service}'
 
 
 def copies(service, project, topic, names):
@@ -24,7 +32,7 @@ def copies(service, project, topic, names):
             continue
         assert f'namespace Vairas.{topic};'.encode() in source, name
         for shared in TOPICS:
-            source = source.replace(f'Vairas.{shared}'.encode(), f'{project}.Security.{shared}'.encode())
+            source = source.replace(f'Vairas.{shared}'.encode(), f'{project_of(service, shared)}.Security.{shared}'.encode())
         yield security / topic / name, source
 
 
@@ -40,4 +48,4 @@ def sync(label, topic, names, projects):
 
 sync('ReadPreviewV1 policy copies', 'Delegation', READ_PREVIEW, [(n, f'Vairas.{n}') for n in services])
 sync('ConfirmedLessonActionsV1 contract copies', 'ConfirmedActions', CONFIRMED,
-     [(n, f'Vairas.{n}.Business' if n in ['ChatBackend', 'Scheduling', 'McpServer'] else f'Vairas.{n}') for n in services + ['ChatBackend']])
+     [(n, project_of(n, 'ConfirmedActions')) for n in services + ['ChatBackend']])
